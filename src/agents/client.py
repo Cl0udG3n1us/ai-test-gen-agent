@@ -10,16 +10,15 @@ logger = logging.getLogger(__name__)
 def get_agent_client():
     """Create an agent client using the Microsoft Agent Framework.
 
-    Supports two modes:
-    - API key auth (AZURE_OPENAI_API_KEY set): Direct Azure OpenAI connection
-    - Credential auth: Uses AzureCliCredential (dev) or DefaultAzureCredential (prod)
+    Uses AzureOpenAIChatClient with the Chat Completions API for broad
+    Azure OpenAI endpoint compatibility.
 
     Returns a client that can create agents via .as_agent().
     """
-    from agent_framework.azure import AzureOpenAIResponsesClient
+    from agent_framework.azure import AzureOpenAIChatClient
 
     if settings.azure_openai_api_key:
-        return AzureOpenAIResponsesClient(
+        return AzureOpenAIChatClient(
             api_key=settings.azure_openai_api_key,
             endpoint=settings.azure_openai_endpoint,
             deployment_name=settings.azure_openai_deployment,
@@ -29,7 +28,7 @@ def get_agent_client():
 
     credential = AzureCliCredential() if settings.debug else DefaultAzureCredential()
 
-    return AzureOpenAIResponsesClient(
+    return AzureOpenAIChatClient(
         endpoint=settings.azure_openai_endpoint,
         deployment_name=settings.azure_openai_deployment,
         credential=credential,

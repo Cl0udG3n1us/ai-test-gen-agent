@@ -55,7 +55,10 @@ def _format_structured_result(result: ValidationResult, pr_context: PRContext) -
     if result.issues_found:
         parts.append("### Issues Found")
         for issue in result.issues_found:
-            parts.append(f"- **{issue.issue_type}** in `{issue.file_path}`: {issue.message}")
+            if isinstance(issue, str):
+                parts.append(f"- {issue}")
+            else:
+                parts.append(f"- **{issue.issue_type}** in `{issue.file_path}`: {issue.message}")
         parts.append("")
 
     if result.issues_fixed:

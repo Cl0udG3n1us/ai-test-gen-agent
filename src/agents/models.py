@@ -84,6 +84,6 @@ class ValidationResult(BaseModel):
 
     is_valid: bool = Field(description="Whether all tests passed validation")
     validated_tests: list[GeneratedTest] = Field(description="Tests after any fixes")
-    issues_found: list[ValidationIssue] = Field(default_factory=list)
+    issues_found: list[ValidationIssue | str] = Field(default_factory=list)
     issues_fixed: list[str] = Field(default_factory=list, description="Issues that were auto-fixed")
     execution_output: str = Field(default="", description="stdout/stderr from test execution")

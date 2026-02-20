@@ -9,14 +9,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     npm \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy dependency file first for better layer caching
-COPY pyproject.toml ./
+# Copy all source files (needed for build metadata)
+COPY . .
 
 # Install Python dependencies
 RUN pip install --no-cache-dir .
-
-# Copy application code
-COPY . .
 
 EXPOSE 8000
 
